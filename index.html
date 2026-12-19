@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WMRT modeled avalanche terrain layers</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2em auto;padding:0 1em;line-height:1.45}
+td span{display:inline-block;width:1.6em;height:1em;border:1px solid #888;vertical-align:middle}
+.ramp{height:18px;border:1px solid #888;opacity:.8}.ticks{position:relative;height:3em;font-size:.85em}.ticks span{position:absolute;left:0;transform:none;white-space:nowrap}.ticks span:nth-child(2){transform:translateX(-50%);text-align:center}
+code{background:#f2f2f2;padding:.1em .3em;word-break:break-all}.warn{border-left:4px solid #d22;padding:.5em 1em;background:#fff4f4}</style></head><body>
+<h1>WMRT modeled avalanche terrain</h1>
+<div class="warn"><b>Computer model, not an avalanche forecast or field-verified ATES rating.</b>
+Built from 10&nbsp;m USGS elevation and canopy cover data with an automated AutoATES-style method.
+It can miss small terrain traps, cornices, gullies, and runouts that climb the opposite slope.
+Always check the CAIC forecast and use your own terrain assessment.</div>
+<h2>ATES-style terrain class</h2><table><tr><td><span style="background:rgba(46,160,67,0.59)"></span></td><td>Simple</td></tr><tr><td><span style="background:rgba(30,110,220,0.63)"></span></td><td>Challenging</td></tr><tr><td><span style="background:rgba(20,20,20,0.67)"></span></td><td>Complex</td></tr><tr><td><span style="background:rgba(215,30,40,0.71)"></span></td><td>Extreme</td></tr></table>
+<p>CalTopo URL template: <code>https://chedbar.github.io/wmrt-avy-tiles/ates/{Z}/{X}/{Y}.png</code></p>
+<h2>Avalanche runout</h2><p>Alpha-beta model (colorado): &alpha; = 0.63&beta; + 4.68&deg;. Colour = how far the travel angle from the start zone is above or below that path's predicted extreme runout angle.</p><div class="ramp" style="background:linear-gradient(to right, rgb(75, 40, 150) 0.0%, rgb(35, 100, 210) 27.3%, rgb(30, 175, 200) 45.5%, rgb(235, 215, 50) 63.6%, rgb(245, 135, 30) 81.8%, rgb(215, 25, 30) 100.0%)"></div>
+<div class="ticks"><span>-3&deg;<br>rarer than predicted</span>
+<span style="left:27.3%">0&deg;<br>&asymp;100-yr extreme</span>
+<span style="right:0;left:auto;text-align:right">+8&deg;<br>frequent</span></div><p><small>Return periods are approximate: the alpha-beta regression was fit to extreme runouts (roughly 100-year, from tree damage). Warmer colours are reached by smaller, more frequent slides, but the scale is relative, not a calibrated return period.</small></p>
+<p>CalTopo URL template: <code>https://chedbar.github.io/wmrt-avy-tiles/runout/{Z}/{X}/{Y}.png</code></p>
+<p>Zoom 9&ndash;15.</p></body></html>
